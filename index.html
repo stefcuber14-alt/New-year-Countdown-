@@ -46,6 +46,8 @@
     button:hover { transform: translateY(-2px); background: #d8f3ff30; }
     button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     .footer { margin-top: 34px; color: #9fc2d9; font-size: 12px; }
+    .language-select { margin-top: 18px; border: 1px solid #c8edff66; border-radius: 999px; padding: 10px 15px; color: white; background: #d8f3ff18; font: inherit; }
+    .language-select:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     #snow, #fireworks { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     #snow { z-index: 2; } #fireworks { z-index: 3; }
     @media (max-width: 430px) {
@@ -80,7 +82,9 @@
       <button id="fireworkBtn" type="button">🎆 Запустить фейерверк</button>
       <button id="snowBtn" type="button" aria-pressed="true">❄️ Выключить снег</button>
     </div>
-    <div class="footer">Сделано с праздничным настроением · 2026 → 2027</div>
+    <label class="sr-only" for="languageSelect">Language</label>
+    <select class="language-select" id="languageSelect" aria-label="Language"><option value="ru">🇷🇺 Русский</option><option value="de">🇩🇪 Deutsch</option><option value="en">🇬🇧 English</option></select>
+    <div class="footer" id="footer">Сделано с праздничным настроением · 2026 → 2027</div>
   </main>
 
   <script>
@@ -88,6 +92,35 @@
     const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
     const ids = ['days', 'hours', 'minutes', 'seconds'];
     const message = document.getElementById('message');
+    const languageSelect = document.getElementById('languageSelect');
+    const translations = {
+      ru: {eyebrow:'Зимняя сказка начинается',title:'До Нового года',subtitle:'Осталось совсем немного до волшебной ночи!',days:'ДНЕЙ',hours:'ЧАСОВ',minutes:'МИНУТ',seconds:'СЕКУНД',message:'Пусть впереди будет много радости и чудес ✨',done:'🎉 С Новым 2027 годом! Пусть он будет прекрасным!',firework:'🎆 Запустить фейерверк',snowOff:'❄️ Выключить снег',snowOn:'❄️ Включить снег',footer:'Сделано с праздничным настроением · 2026 → 2027'},
+      de: {eyebrow:'Ein Wintermärchen beginnt',title:'Bis zum neuen Jahr',subtitle:'Nur noch ein wenig bis zur magischen Nacht!',days:'TAGE',hours:'STUNDEN',minutes:'MINUTEN',seconds:'SEKUNDEN',message:'Möge das neue Jahr viel Freude und Wunder bringen ✨',done:'🎉 Frohes neues Jahr 2027! Möge es wunderbar werden!',firework:'🎆 Feuerwerk starten',snowOff:'❄️ Schnee ausschalten',snowOn:'❄️ Schnee einschalten',footer:'Mit festlicher Stimmung gemacht · 2026 → 2027'},
+      en: {eyebrow:'A winter wonderland begins',title:'Until the New Year',subtitle:'Just a little longer until the magical night!',days:'DAYS',hours:'HOURS',minutes:'MINUTES',seconds:'SECONDS',message:'May the year ahead bring lots of joy and wonder ✨',done:'🎉 Happy New Year 2027! May it be wonderful!',firework:'🎆 Launch fireworks',snowOff:'❄️ Turn snow off',snowOn:'❄️ Turn snow on',footer:'Made with festive spirit · 2026 → 2027'}
+    };
+    let currentLanguage = localStorage.getItem('new-year-language') || ((navigator.language || 'ru').toLowerCase().startsWith('de') ? 'de' : (navigator.language || 'ru').toLowerCase().startsWith('en') ? 'en' : 'ru');
+    function applyLanguage() {
+      const t = translations[currentLanguage] || translations.ru;
+      document.documentElement.lang = currentLanguage;
+      document.title = currentLanguage === 'ru' ? 'До Нового 2027 года 🎄' : currentLanguage === 'de' ? 'Bis zum neuen Jahr 2027 🎄' : 'Countdown to New Year 2027 🎄';
+      document.querySelector('.eyebrow').textContent = t.eyebrow;
+      document.querySelector('h1').textContent = t.title;
+      document.querySelector('.subtitle').textContent = t.subtitle;
+      ['days','hours','minutes','seconds'].forEach(id => document.getElementById(id).nextElementSibling.textContent = t[id]);
+      document.getElementById('fireworkBtn').textContent = t.firework;
+      document.getElementById('footer').textContent = t.footer;
+      languageSelect.value = currentLanguage;
+      message.textContent = Date.now() >= target ? t.done : t.message;
+    }
+    languageSelect.addEventListener('change', () => {
+      currentLanguage = languageSelect.value;
+      localStorage.setItem('new-year-language', currentLanguage);
+      applyLanguage();
+      if (typeof snowEnabled !== 'undefined') {
+        const t = translations[currentLanguage];
+        document.getElementById('snowBtn').textContent = snowEnabled ? t.snowOff : t.snowOn;
+      }
+    });
 
     function updateCountdown() {
       let diff = Math.max(0, target - Date.now());
@@ -98,7 +131,8 @@
         Math.floor(diff / 1000) % 60
       ];
       ids.forEach((id, i) => document.getElementById(id).textContent = String(values[i]).padStart(2, '0'));
-      if (diff === 0) message.textContent = '🎉 С Новым 2027 годом! Пусть он будет прекрасным!';
+      const t = translations[currentLanguage] || translations.ru;
+      message.textContent = diff === 0 ? t.done : t.message;
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
@@ -107,6 +141,7 @@
     const snowCanvas = document.getElementById('snow');
     const snowCtx = snowCanvas.getContext('2d');
     let flakes = [], snowEnabled = true, width = 0, height = 0;
+    applyLanguage();
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       [snowCanvas, fireCanvas].forEach(c => {
@@ -161,7 +196,8 @@
     document.getElementById('fireworkBtn').addEventListener('click', () => burst(width*.5, height*.38));
     document.getElementById('snowBtn').addEventListener('click', e => {
       snowEnabled = !snowEnabled;
-      e.currentTarget.textContent = snowEnabled ? '❄️ Выключить снег' : '❄️ Включить снег';
+      const t = translations[currentLanguage] || translations.ru;
+      e.currentTarget.textContent = snowEnabled ? t.snowOff : t.snowOn;
       e.currentTarget.setAttribute('aria-pressed', String(snowEnabled));
     });
     window.addEventListener('resize', resize);
