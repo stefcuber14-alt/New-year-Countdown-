@@ -32,7 +32,8 @@
       background: linear-gradient(90deg, transparent, #fff, transparent); opacity: 0;
       transform: rotate(-35deg); animation: shoot 1.8s ease-out forwards; filter: drop-shadow(0 0 6px #bdeaff); }
     @keyframes shoot { 0% { opacity: 0; transform: translate(0,0) rotate(-35deg); } 12% { opacity: 1; } 100% { opacity: 0; transform: translate(-260px,180px) rotate(-35deg); } }
-    .top-controls { position: fixed; top: max(7px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); z-index: 10; display: grid; gap: 7px; justify-items: end; }\n    .top-controls { position: fixed; top: max(7px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); z-index: 10; display: grid; gap: 7px; justify-items: end; }
+    .top-controls { position: fixed; top: max(7px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); z-index: 10; display: grid; gap: 7px; justify-items: end; }
+    .top-controls { position: fixed; top: max(7px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); z-index: 10; display: grid; gap: 7px; justify-items: end; }
     .language-select { position: static;
       z-index: 10; margin: 0; padding: 10px 14px; border-radius: 999px; box-shadow: 0 5px 22px #0005;
       backdrop-filter: blur(12px); background: #102f4ddd; }
@@ -67,14 +68,35 @@
     button:hover { transform: translateY(-2px); background: #d8f3ff30; }
     button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     .footer { margin-top: 34px; color: #9fc2d9; font-size: 12px; }
-    .language-select, .timezone-select { border: 1px solid #c8edff88; color: white; font: inherit; }\n    .timezone-select { max-width: min(230px, 72vw); border-radius: 999px; padding: 8px 12px; background: #102f4ddd; backdrop-filter: blur(12px); box-shadow: 0 5px 22px #0005; }\n    .timezone-select option { color: #10243a; background: #fff; }
+    .language-select, .timezone-select { border: 1px solid #c8edff88; color: white; font: inherit; }
+    .timezone-select { max-width: min(230px, 72vw); border-radius: 999px; padding: 8px 12px; background: #102f4ddd; backdrop-filter: blur(12px); box-shadow: 0 5px 22px #0005; }
+    .timezone-select option { color: #10243a; background: #fff; }
+    .timezone-select { display: none; }
+    .timezone-map-button { padding: 8px 12px; font-size: 13px; background: #102f4ddd; }
+    .map-overlay { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 16px; background: #020b16cc; backdrop-filter: blur(8px); }
+    .map-overlay[hidden] { display: none; }
+    .map-panel { width: min(940px, 100%); max-height: 92vh; overflow: auto; padding: 18px; border: 1px solid #9edbff66; border-radius: 20px; background: #0a2239; box-shadow: 0 20px 70px #0009; }
+    .map-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .map-heading h2 { margin: 0; font-size: clamp(18px, 4vw, 25px); }
+    .map-heading button { padding: 6px 12px; }
+    .map-hint, .map-legend { color: #b9d9ed; font-size: 13px; }
+    .world-map { display: block; width: 100%; max-height: 62vh; margin-top: 12px; border-radius: 18px; }
+    .land { fill: #477f78; stroke: #8bc7ad; stroke-width: 2; stroke-linejoin: round; }
+    .map-marker { cursor: pointer; outline: none; }
+    .map-marker circle { fill: #ffe28a; stroke: #fff; stroke-width: 3; transition: r .15s, fill .15s; }
+    .map-marker:hover circle, .map-marker:focus circle { fill: #ff9f66; r: 10; }
+    .map-marker text { fill: #fff; font: 14px system-ui; paint-order: stroke; stroke: #09243d; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+    .map-legend { margin-top: 8px; }
+
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     .language-select:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     #snow, #fireworks { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     #snow { z-index: 2; } #fireworks { z-index: 3; }
     @media (max-width: 430px) {
       .timer { gap: 7px; }
-      .top-controls { top: 8px; right: 8px; gap: 5px; }\n      .language-select { padding: 7px 9px; font-size: 12px; }\n      .timezone-select { padding: 7px 9px; font-size: 11px; max-width: 190px; }
+      .top-controls { top: 8px; right: 8px; gap: 5px; }
+      .language-select { padding: 7px 9px; font-size: 12px; }
+      .timezone-select { padding: 7px 9px; font-size: 11px; max-width: 190px; }
       .unit { border-radius: 14px; padding: 14px 2px; }
       .label { letter-spacing: .04em; }
     }
@@ -109,6 +131,7 @@
     <div class="top-controls">
       <label class="sr-only" for="languageSelect">Language</label>
       <select class="language-select" id="languageSelect" aria-label="Language"><option value="en">🇬🇧 English</option><option value="ru">🇷🇺 Русский</option><option value="de">🇩🇪 Deutsch</option></select>
+      <button class="timezone-map-button" id="timezoneMapButton" type="button">🌍 Choose on map</button>
       <label class="sr-only" for="timezoneSelect">Time zone</label>
       <select class="timezone-select" id="timezoneSelect" aria-label="Time zone">
         <option value="local">🌍 Automatic</option>
@@ -131,12 +154,67 @@
         <option value="Pacific/Auckland">Auckland (UTC+12/+13)</option>
       </select>
     </div>
+    <section class="map-overlay" id="timezoneMap" hidden aria-modal="true" role="dialog" aria-labelledby="mapTitle">
+      <div class="map-panel">
+        <div class="map-heading"><h2 id="mapTitle">Choose a time zone</h2><button id="closeMap" type="button" aria-label="Close">✕</button></div>
+        <p class="map-hint">Tap a city on the world map</p>
+        <svg class="world-map" viewBox="0 0 1000 500" role="img" aria-label="World map with selectable cities">
+          <defs><linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#153d60"/><stop offset="1" stop-color="#09243d"/></linearGradient></defs>
+          <rect width="1000" height="500" rx="18" fill="url(#ocean)"/>
+          <g class="land">
+            <path d="M75 100 L125 65 190 70 220 105 205 145 230 175 205 210 180 220 165 270 135 255 120 210 90 190 65 145Z"/>
+            <path d="M205 275 L250 290 270 330 255 385 230 445 205 405 195 350Z"/>
+            <path d="M405 95 L455 70 505 85 530 115 570 105 610 125 655 105 720 125 760 160 735 190 690 185 660 215 625 205 600 245 565 230 545 190 510 185 485 155 450 165 425 140Z"/>
+            <path d="M470 220 L520 210 555 235 575 285 555 345 530 395 500 375 480 325 455 275Z"/>
+            <path d="M720 300 L765 285 815 300 845 335 825 370 780 380 745 355Z"/>
+            <path d="M825 95 L885 80 930 110 915 145 875 155 845 135Z"/>
+            <path d="M345 145 L365 130 380 150 370 175Z M390 185 L410 175 420 195 405 210Z"/>
+          </g>
+          <g id="mapMarkers"></g>
+        </svg>
+        <div class="map-legend">Select a city to set the countdown to midnight there.</div>
+      </div>
+    </section>
     <div class="footer" id="footer">Сделано с праздничным настроением · 2026 → 2027</div>
   </main>
 
   <script>
     // Countdown to midnight on 1 January 2027 in the selected time zone.
     const timezoneSelect = document.getElementById("timezoneSelect");
+    const timezoneMap = document.getElementById("timezoneMap");
+    const timezoneMapButton = document.getElementById("timezoneMapButton");
+    const mapMarkers = document.getElementById("mapMarkers");
+    const mapCities = [
+      ["Honolulu","Pacific/Honolulu",-157.86,21.31],["Los Angeles","America/Los_Angeles",-118.24,34.05],
+      ["Denver","America/Denver",-104.99,39.74],["Chicago","America/Chicago",-87.63,41.88],
+      ["New York","America/New_York",-74.01,40.71],["São Paulo","America/Sao_Paulo",-46.63,-23.55],
+      ["Reykjavík","Atlantic/Reykjavik",-21.94,64.15],["London","Europe/London",-0.12,51.51],
+      ["Berlin","Europe/Berlin",13.4,52.52],["Moscow","Europe/Moscow",37.62,55.75],
+      ["Dubai","Asia/Dubai",55.27,25.2],["India","Asia/Kolkata",77.21,28.61],
+      ["Bangkok","Asia/Bangkok",100.5,13.75],["Beijing","Asia/Shanghai",116.4,39.9],
+      ["Tokyo","Asia/Tokyo",139.69,35.68],["Sydney","Australia/Sydney",151.21,-33.87],
+      ["Auckland","Pacific/Auckland",174.76,-36.85]
+    ];
+    const projectMapPoint = (lon, lat) => [((lon + 180) / 360) * 1000, ((85 - lat) / 170) * 500];
+    mapCities.forEach(([name, zone, lon, lat]) => {
+      const [x,y] = projectMapPoint(lon,lat);
+      const group = document.createElementNS("http://www.w3.org/2000/svg","g");
+      group.setAttribute("class","map-marker"); group.setAttribute("role","button"); group.setAttribute("tabindex","0");
+      group.setAttribute("aria-label",name);
+      const circle = document.createElementNS("http://www.w3.org/2000/svg","circle");
+      circle.setAttribute("cx",x); circle.setAttribute("cy",y); circle.setAttribute("r","7");
+      const label = document.createElementNS("http://www.w3.org/2000/svg","text");
+      label.setAttribute("x",x+10); label.setAttribute("y",y-9); label.textContent=name;
+      group.append(circle,label);
+      const choose = () => { timezoneSelect.value=zone; timezoneSelect.dispatchEvent(new Event("change")); timezoneMap.hidden=true; };
+      group.addEventListener("click",choose);
+      group.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose();}});
+      mapMarkers.append(group);
+    });
+    timezoneMapButton.addEventListener("click",()=>timezoneMap.hidden=false);
+    document.getElementById("closeMap").addEventListener("click",()=>timezoneMap.hidden=true);
+    timezoneMap.addEventListener("click",e=>{if(e.target===timezoneMap)timezoneMap.hidden=true;});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")timezoneMap.hidden=true;});
     let selectedTimezone = localStorage.getItem("new-year-timezone") || "local";
     timezoneSelect.value = selectedTimezone;
     function getTargetTime() {
