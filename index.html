@@ -224,8 +224,18 @@
     });
     window.addEventListener('resize', resize);
     resize(); drawSnow(); drawFireworks();
+    // Shooting stars add occasional streaks across the sky.
+    function shootingStar() {
+      const star = document.createElement('span');
+      star.className = 'shooting-star';
+      star.style.left = (55 + Math.random() * 40) + 'vw';
+      star.style.top = (Math.random() * 45) + 'vh';
+      document.body.appendChild(star);
+      setTimeout(() => star.remove(), 1900);
+    }
+    setInterval(shootingStar, 3200);
     // Небольшие автоматические залпы время от времени.
-    setInterval(() => { if (Math.random() > .35) burst(); }, 4200);
+    setInterval(() => { if (Math.random() > .2) burst(); }, 3200);
   </script>
 </body>
 </html>
