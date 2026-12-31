@@ -46,7 +46,8 @@
     button:hover { transform: translateY(-2px); background: #d8f3ff30; }
     button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     .footer { margin-top: 34px; color: #9fc2d9; font-size: 12px; }
-    .language-select { margin-top: 18px; border: 1px solid #c8edff66; border-radius: 999px; padding: 10px 15px; color: white; background: #d8f3ff18; font: inherit; }
+    .language-select { margin-top: 18px; border: 1px solid #c8edff66; border-radius: 999px; padding: 10px 15px; color: white; background: #173a56; font: inherit; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     .language-select:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     #snow, #fireworks { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     #snow { z-index: 2; } #fireworks { z-index: 3; }
@@ -108,6 +109,7 @@
       document.querySelector('.subtitle').textContent = t.subtitle;
       ['days','hours','minutes','seconds'].forEach(id => document.getElementById(id).nextElementSibling.textContent = t[id]);
       document.getElementById('fireworkBtn').textContent = t.firework;
+      document.getElementById('snowBtn').textContent = snowEnabled ? t.snowOff : t.snowOn;
       document.getElementById('footer').textContent = t.footer;
       languageSelect.value = currentLanguage;
       message.textContent = Date.now() >= target ? t.done : t.message;
