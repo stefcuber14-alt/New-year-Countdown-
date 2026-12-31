@@ -238,6 +238,18 @@
     setInterval(shootingStar, 3200);
     // Небольшие автоматические залпы время от времени.
     setInterval(() => { if (Math.random() > .2) burst(); }, 3200);
-  </script>
+  
+    // Remove accidental visible newline escape markers from page text.
+    (() => {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const marker = String.fromCharCode(92) + "n";
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (node.nodeValue && node.nodeValue.includes(marker)) {
+          node.nodeValue = node.nodeValue.split(marker).join("");
+        }
+      }
+    })();
+</script>
 </body>
 </html>
