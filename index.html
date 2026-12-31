@@ -140,7 +140,7 @@
     <div class="top-controls">
       <label class="sr-only" for="languageSelect">Language</label>
       <select class="language-select" id="languageSelect" aria-label="Language"><option value="en">🇬🇧 English</option><option value="ru">🇷🇺 Русский</option><option value="de">🇩🇪 Deutsch</option></select>
-      <button class="timezone-map-button" id="timezoneMapButton" type="button">🌍 Choose time zone</button>
+      <button class="timezone-map-button" id="timezoneMapButton" type="button"><span aria-hidden="true">❄️</span> <span id="mapButtonLabel">Choose time zone</span></button>
       <label class="sr-only" for="timezoneSelect">Time zone</label>
       <select class="timezone-select" id="timezoneSelect" aria-label="Time zone">
         <option value="local">🌍 Automatic</option>
@@ -249,9 +249,9 @@
     const message = document.getElementById('message');
     const languageSelect = document.getElementById('languageSelect');
     const translations = {
-      ru: {timezone:"Часовой пояс",autoZone:"🌍 Автоматически",eyebrow:'Зимняя сказка начинается',title:'До Нового года',subtitle:'Осталось совсем немного до волшебной ночи!',days:'ДНЕЙ',hours:'ЧАСОВ',minutes:'МИНУТ',seconds:'СЕКУНД',message:'Пусть впереди будет много радости и чудес ✨',done:'🎉 С Новым 2027 годом! Пусть он будет прекрасным!',firework:'🎆 Запустить фейерверк',snowOff:'❄️ Выключить снег',snowOn:'❄️ Включить снег',footer:'Сделано с праздничным настроением · 2026 → 2027'},
-      de: {timezone:"Zeitzone",autoZone:"🌍 Automatisch",eyebrow:'Ein Wintermärchen beginnt',title:'Bis zum neuen Jahr',subtitle:'Nur noch ein wenig bis zur magischen Nacht!',days:'TAGE',hours:'STUNDEN',minutes:'MINUTEN',seconds:'SEKUNDEN',message:'Möge das neue Jahr viel Freude und Wunder bringen ✨',done:'🎉 Frohes neues Jahr 2027! Möge es wunderbar werden!',firework:'🎆 Feuerwerk starten',snowOff:'❄️ Schnee ausschalten',snowOn:'❄️ Schnee einschalten',footer:'Mit festlicher Stimmung gemacht · 2026 → 2027'},
-      en: {timezone:"Time zone",autoZone:"🌍 Automatic",eyebrow:'A winter wonderland begins',title:'Until the New Year',subtitle:'Just a little longer until the magical night!',days:'DAYS',hours:'HOURS',minutes:'MINUTES',seconds:'SECONDS',message:'May the year ahead bring lots of joy and wonder ✨',done:'🎉 Happy New Year 2027! May it be wonderful!',firework:'🎆 Launch fireworks',snowOff:'❄️ Turn snow off',snowOn:'❄️ Turn snow on',footer:'Made with festive spirit · 2026 → 2027'}
+      ru: {timezone:"Часовой пояс",mapButton:"Выбрать часовой пояс",autoZone:"🌍 Автоматически",eyebrow:'Зимняя сказка начинается',title:'До Нового года',subtitle:'Осталось совсем немного до волшебной ночи!',days:'ДНЕЙ',hours:'ЧАСОВ',minutes:'МИНУТ',seconds:'СЕКУНД',message:'Пусть впереди будет много радости и чудес ✨',done:'🎉 С Новым 2027 годом! Пусть он будет прекрасным!',firework:'🎆 Запустить фейерверк',snowOff:'❄️ Выключить снег',snowOn:'❄️ Включить снег',footer:'Сделано с праздничным настроением · 2026 → 2027'},
+      de: {timezone:"Zeitzone",mapButton:"Zeitzone wählen",autoZone:"🌍 Automatisch",eyebrow:'Ein Wintermärchen beginnt',title:'Bis zum neuen Jahr',subtitle:'Nur noch ein wenig bis zur magischen Nacht!',days:'TAGE',hours:'STUNDEN',minutes:'MINUTEN',seconds:'SEKUNDEN',message:'Möge das neue Jahr viel Freude und Wunder bringen ✨',done:'🎉 Frohes neues Jahr 2027! Möge es wunderbar werden!',firework:'🎆 Feuerwerk starten',snowOff:'❄️ Schnee ausschalten',snowOn:'❄️ Schnee einschalten',footer:'Mit festlicher Stimmung gemacht · 2026 → 2027'},
+      en: {timezone:"Time zone",mapButton:"Choose time zone",autoZone:"🌍 Automatic",eyebrow:'A winter wonderland begins',title:'Until the New Year',subtitle:'Just a little longer until the magical night!',days:'DAYS',hours:'HOURS',minutes:'MINUTES',seconds:'SECONDS',message:'May the year ahead bring lots of joy and wonder ✨',done:'🎉 Happy New Year 2027! May it be wonderful!',firework:'🎆 Launch fireworks',snowOff:'❄️ Turn snow off',snowOn:'❄️ Turn snow on',footer:'Made with festive spirit · 2026 → 2027'}
     };
     let currentLanguage = localStorage.getItem('new-year-language') || 'en';
     function applyLanguage() {
@@ -267,6 +267,7 @@
       document.getElementById('footer').textContent = t.footer;
       languageSelect.value = currentLanguage;
       timezoneSelect.setAttribute("aria-label", t.timezone);
+      document.getElementById("mapButtonLabel").textContent = t.mapButton;
       timezoneSelect.options[0].textContent = t.autoZone;
       message.textContent = Date.now() >= target ? t.done : t.message;
     }
