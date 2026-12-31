@@ -32,8 +32,8 @@
       background: linear-gradient(90deg, transparent, #fff, transparent); opacity: 0;
       transform: rotate(-35deg); animation: shoot 1.8s ease-out forwards; filter: drop-shadow(0 0 6px #bdeaff); }
     @keyframes shoot { 0% { opacity: 0; transform: translate(0,0) rotate(-35deg); } 12% { opacity: 1; } 100% { opacity: 0; transform: translate(-260px,180px) rotate(-35deg); } }
-    .top-controls { position: fixed; top: max(7px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); z-index: 10; display: grid; gap: 7px; justify-items: end; }
-    .top-controls { position: fixed; top: max(7px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); z-index: 10; display: grid; gap: 7px; justify-items: end; }
+    .top-controls { position: relative; z-index: 10; display: flex; justify-content: flex-end; width: 100%; margin: 0 0 14px; }
+    .top-controls { position: relative; z-index: 10; display: flex; justify-content: flex-end; width: 100%; margin: 0 0 14px; }
     .language-select { position: static;
       z-index: 10; margin: 0; padding: 10px 14px; border-radius: 999px; box-shadow: 0 5px 22px #0005;
       backdrop-filter: blur(12px); background: #102f4ddd; }
@@ -89,6 +89,14 @@
   <canvas id="fireworks" aria-hidden="true"></canvas>
 
   <main class="wrap">
+    <div class="top-controls">
+      <label class="sr-only" for="languageSelect">Language</label>
+      <select class="language-select" id="languageSelect" aria-label="Language">
+        <option value="en">🇬🇧 English</option>
+        <option value="ru">🇷🇺 Русский</option>
+        <option value="de">🇩🇪 Deutsch</option>
+      </select>
+    </div>
     <div class="moon" aria-hidden="true">❄️</div>
     <div class="eyebrow">Зимняя сказка начинается</div>
     <h1>До Нового года</h1>
@@ -106,9 +114,7 @@
       <button id="fireworkBtn" type="button">🎆 Запустить фейерверк</button>
       <button id="snowBtn" type="button" aria-pressed="true">❄️ Выключить снег</button>
     </div>
-    <div class="top-controls">
-      <label class="sr-only" for="languageSelect">Language</label>
-      <select class="language-select" id="languageSelect" aria-label="Language"><option value="en">🇬🇧 English</option><option value="ru">🇷🇺 Русский</option><option value="de">🇩🇪 Deutsch</option></select></div><div class="footer" id="footer">Сделано с праздничным настроением · 2026 → 2027</div>
+    <div class="footer" id="footer">Сделано с праздничным настроением · 2026 → 2027</div>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
