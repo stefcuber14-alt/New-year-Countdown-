@@ -72,7 +72,16 @@
     .timezone-select { max-width: min(230px, 72vw); border-radius: 999px; padding: 8px 12px; background: #102f4ddd; backdrop-filter: blur(12px); box-shadow: 0 5px 22px #0005; }
     .timezone-select option { color: #10243a; background: #fff; }
     .timezone-select { display: none; }
-    .timezone-map-button { padding: 8px 12px; font-size: 13px; background: #102f4ddd; }
+    .timezone-map-button {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 14px; border: 1px solid #b9e8ff88; border-radius: 999px;
+      color: #fff; font: 600 13px system-ui, sans-serif; letter-spacing: .01em;
+      background: linear-gradient(145deg, #1d5274ee, #102f4ddd);
+      box-shadow: 0 5px 22px #0005, inset 0 1px #ffffff35;
+      backdrop-filter: blur(12px); cursor: pointer;
+    }
+    .timezone-map-button:hover { background: linear-gradient(145deg, #28698eee, #174365ee); transform: translateY(-2px); }
+    .timezone-map-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     .map-overlay { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 16px; background: #020b16cc; backdrop-filter: blur(8px); }
     .map-overlay[hidden] { display: none; }
     .map-panel { width: min(940px, 100%); max-height: 92vh; overflow: auto; padding: 18px; border: 1px solid #9edbff66; border-radius: 20px; background: #0a2239; box-shadow: 0 20px 70px #0009; }
@@ -131,7 +140,7 @@
     <div class="top-controls">
       <label class="sr-only" for="languageSelect">Language</label>
       <select class="language-select" id="languageSelect" aria-label="Language"><option value="en">🇬🇧 English</option><option value="ru">🇷🇺 Русский</option><option value="de">🇩🇪 Deutsch</option></select>
-      <button class="timezone-map-button" id="timezoneMapButton" type="button">🌍 Choose on map</button>
+      <button class="timezone-map-button" id="timezoneMapButton" type="button">🌍 Choose time zone</button>
       <label class="sr-only" for="timezoneSelect">Time zone</label>
       <select class="timezone-select" id="timezoneSelect" aria-label="Time zone">
         <option value="local">🌍 Automatic</option>
