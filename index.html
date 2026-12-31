@@ -32,7 +32,7 @@
       background: linear-gradient(90deg, transparent, #fff, transparent); opacity: 0;
       transform: rotate(-35deg); animation: shoot 1.8s ease-out forwards; filter: drop-shadow(0 0 6px #bdeaff); }
     @keyframes shoot { 0% { opacity: 0; transform: translate(0,0) rotate(-35deg); } 12% { opacity: 1; } 100% { opacity: 0; transform: translate(-260px,180px) rotate(-35deg); } }
-    .language-select { position: fixed; top: max(7px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right));
+    .top-controls { position: fixed; top: max(7px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); z-index: 10; display: grid; gap: 7px; justify-items: end; }\n    .language-select { position: static;
       z-index: 10; margin: 0; padding: 10px 14px; border-radius: 999px; box-shadow: 0 5px 22px #0005;
       backdrop-filter: blur(12px); background: #102f4ddd; }
     h1 { animation: titleGlow 4s ease-in-out infinite alternate; }
@@ -66,14 +66,14 @@
     button:hover { transform: translateY(-2px); background: #d8f3ff30; }
     button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     .footer { margin-top: 34px; color: #9fc2d9; font-size: 12px; }
-    .language-select { border: 1px solid #c8edff88; color: white; font: inherit; }
+    .language-select, .timezone-select { border: 1px solid #c8edff88; color: white; font: inherit; }\n    .timezone-select { max-width: min(230px, 72vw); border-radius: 999px; padding: 8px 12px; background: #102f4ddd; backdrop-filter: blur(12px); box-shadow: 0 5px 22px #0005; }\n    .timezone-select option { color: #10243a; background: #fff; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     .language-select:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     #snow, #fireworks { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     #snow { z-index: 2; } #fireworks { z-index: 3; }
     @media (max-width: 430px) {
       .timer { gap: 7px; }
-      .language-select { top: 10px; right: 10px; padding: 8px 10px; font-size: 12px; }
+      .top-controls { top: 8px; right: 8px; gap: 5px; }\n      .language-select { padding: 7px 9px; font-size: 12px; }\n      .timezone-select { padding: 7px 9px; font-size: 11px; max-width: 190px; }
       .unit { border-radius: 14px; padding: 14px 2px; }
       .label { letter-spacing: .04em; }
     }
@@ -117,9 +117,9 @@
     const message = document.getElementById('message');
     const languageSelect = document.getElementById('languageSelect');
     const translations = {
-      ru: {eyebrow:'Зимняя сказка начинается',title:'До Нового года',subtitle:'Осталось совсем немного до волшебной ночи!',days:'ДНЕЙ',hours:'ЧАСОВ',minutes:'МИНУТ',seconds:'СЕКУНД',message:'Пусть впереди будет много радости и чудес ✨',done:'🎉 С Новым 2027 годом! Пусть он будет прекрасным!',firework:'🎆 Запустить фейерверк',snowOff:'❄️ Выключить снег',snowOn:'❄️ Включить снег',footer:'Сделано с праздничным настроением · 2026 → 2027'},
-      de: {eyebrow:'Ein Wintermärchen beginnt',title:'Bis zum neuen Jahr',subtitle:'Nur noch ein wenig bis zur magischen Nacht!',days:'TAGE',hours:'STUNDEN',minutes:'MINUTEN',seconds:'SEKUNDEN',message:'Möge das neue Jahr viel Freude und Wunder bringen ✨',done:'🎉 Frohes neues Jahr 2027! Möge es wunderbar werden!',firework:'🎆 Feuerwerk starten',snowOff:'❄️ Schnee ausschalten',snowOn:'❄️ Schnee einschalten',footer:'Mit festlicher Stimmung gemacht · 2026 → 2027'},
-      en: {eyebrow:'A winter wonderland begins',title:'Until the New Year',subtitle:'Just a little longer until the magical night!',days:'DAYS',hours:'HOURS',minutes:'MINUTES',seconds:'SECONDS',message:'May the year ahead bring lots of joy and wonder ✨',done:'🎉 Happy New Year 2027! May it be wonderful!',firework:'🎆 Launch fireworks',snowOff:'❄️ Turn snow off',snowOn:'❄️ Turn snow on',footer:'Made with festive spirit · 2026 → 2027'}
+      ru: {timezone:"Часовой пояс",autoZone:"🌍 Автоматически",eyebrow:'Зимняя сказка начинается',title:'До Нового года',subtitle:'Осталось совсем немного до волшебной ночи!',days:'ДНЕЙ',hours:'ЧАСОВ',minutes:'МИНУТ',seconds:'СЕКУНД',message:'Пусть впереди будет много радости и чудес ✨',done:'🎉 С Новым 2027 годом! Пусть он будет прекрасным!',firework:'🎆 Запустить фейерверк',snowOff:'❄️ Выключить снег',snowOn:'❄️ Включить снег',footer:'Сделано с праздничным настроением · 2026 → 2027'},
+      de: {timezone:"Zeitzone",autoZone:"🌍 Automatisch",eyebrow:'Ein Wintermärchen beginnt',title:'Bis zum neuen Jahr',subtitle:'Nur noch ein wenig bis zur magischen Nacht!',days:'TAGE',hours:'STUNDEN',minutes:'MINUTEN',seconds:'SEKUNDEN',message:'Möge das neue Jahr viel Freude und Wunder bringen ✨',done:'🎉 Frohes neues Jahr 2027! Möge es wunderbar werden!',firework:'🎆 Feuerwerk starten',snowOff:'❄️ Schnee ausschalten',snowOn:'❄️ Schnee einschalten',footer:'Mit festlicher Stimmung gemacht · 2026 → 2027'},
+      en: {timezone:"Time zone",autoZone:"🌍 Automatic",eyebrow:'A winter wonderland begins',title:'Until the New Year',subtitle:'Just a little longer until the magical night!',days:'DAYS',hours:'HOURS',minutes:'MINUTES',seconds:'SECONDS',message:'May the year ahead bring lots of joy and wonder ✨',done:'🎉 Happy New Year 2027! May it be wonderful!',firework:'🎆 Launch fireworks',snowOff:'❄️ Turn snow off',snowOn:'❄️ Turn snow on',footer:'Made with festive spirit · 2026 → 2027'}
     };
     let currentLanguage = localStorage.getItem('new-year-language') || 'en';
     function applyLanguage() {
