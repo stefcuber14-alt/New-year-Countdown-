@@ -100,7 +100,8 @@
     .language-select:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     #snow, #fireworks { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     #snow { z-index: 2; } #fireworks { z-index: 3; }
-    body.map-open #snow { visibility: hidden; }
+    body.map-open #snow, body.map-open #fireworks { visibility: hidden !important; }
+    body.map-open .shooting-star { display: none !important; }
     @media (max-width: 430px) {
       .timer { gap: 7px; }
       .top-controls { top: 8px; right: 8px; gap: 5px; }
