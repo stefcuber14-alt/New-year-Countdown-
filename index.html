@@ -32,7 +32,8 @@
       background: linear-gradient(90deg, transparent, #fff, transparent); opacity: 0;
       transform: rotate(-35deg); animation: shoot 1.8s ease-out forwards; filter: drop-shadow(0 0 6px #bdeaff); }
     @keyframes shoot { 0% { opacity: 0; transform: translate(0,0) rotate(-35deg); } 12% { opacity: 1; } 100% { opacity: 0; transform: translate(-260px,180px) rotate(-35deg); } }
-    .top-controls { position: fixed; top: max(7px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); z-index: 10; display: grid; gap: 7px; justify-items: end; }\n    .language-select { position: static;
+    .top-controls { position: fixed; top: max(7px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); z-index: 10; display: grid; gap: 7px; justify-items: end; }\n    .top-controls { position: fixed; top: max(7px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); z-index: 10; display: grid; gap: 7px; justify-items: end; }
+    .language-select { position: static;
       z-index: 10; margin: 0; padding: 10px 14px; border-radius: 999px; box-shadow: 0 5px 22px #0005;
       backdrop-filter: blur(12px); background: #102f4ddd; }
     h1 { animation: titleGlow 4s ease-in-out infinite alternate; }
@@ -105,14 +106,58 @@
       <button id="fireworkBtn" type="button">🎆 Запустить фейерверк</button>
       <button id="snowBtn" type="button" aria-pressed="true">❄️ Выключить снег</button>
     </div>
-    <label class="sr-only" for="languageSelect">Language</label>
-    <select class="language-select" id="languageSelect" aria-label="Language"><option value="en">🇬🇧 English</option><option value="ru">🇷🇺 Русский</option><option value="de">🇩🇪 Deutsch</option></select>
+    <div class="top-controls">
+      <label class="sr-only" for="languageSelect">Language</label>
+      <select class="language-select" id="languageSelect" aria-label="Language"><option value="en">🇬🇧 English</option><option value="ru">🇷🇺 Русский</option><option value="de">🇩🇪 Deutsch</option></select>
+      <label class="sr-only" for="timezoneSelect">Time zone</label>
+      <select class="timezone-select" id="timezoneSelect" aria-label="Time zone">
+        <option value="local">🌍 Automatic</option>
+        <option value="Pacific/Honolulu">Honolulu (UTC−10)</option>
+        <option value="America/Los_Angeles">Los Angeles (UTC−8/−7)</option>
+        <option value="America/Denver">Denver (UTC−7/−6)</option>
+        <option value="America/Chicago">Chicago (UTC−6/−5)</option>
+        <option value="America/New_York">New York (UTC−5/−4)</option>
+        <option value="America/Sao_Paulo">São Paulo (UTC−3)</option>
+        <option value="Atlantic/Reykjavik">Reykjavík (UTC±0)</option>
+        <option value="Europe/London">London (UTC±0/+1)</option>
+        <option value="Europe/Berlin">Berlin (UTC+1/+2)</option>
+        <option value="Europe/Moscow">Moscow (UTC+3)</option>
+        <option value="Asia/Dubai">Dubai (UTC+4)</option>
+        <option value="Asia/Kolkata">India (UTC+5:30)</option>
+        <option value="Asia/Bangkok">Bangkok (UTC+7)</option>
+        <option value="Asia/Shanghai">Beijing (UTC+8)</option>
+        <option value="Asia/Tokyo">Tokyo (UTC+9)</option>
+        <option value="Australia/Sydney">Sydney (UTC+10/+11)</option>
+        <option value="Pacific/Auckland">Auckland (UTC+12/+13)</option>
+      </select>
+    </div>
     <div class="footer" id="footer">Сделано с праздничным настроением · 2026 → 2027</div>
   </main>
 
   <script>
-    // Обратный отсчёт до полуночи 1 января 2027 года по местному времени устройства.
-    const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+    // Countdown to midnight on 1 January 2027 in the selected time zone.
+    const timezoneSelect = document.getElementById("timezoneSelect");
+    let selectedTimezone = localStorage.getItem("new-year-timezone") || "local";
+    timezoneSelect.value = selectedTimezone;
+    function getTargetTime() {
+      if (selectedTimezone === "local") return new Date(2027, 0, 1, 0, 0, 0).getTime();
+      const desired = Date.UTC(2027, 0, 1, 0, 0, 0);
+      let guess = desired;
+      const fmt = new Intl.DateTimeFormat("en-GB", {timeZone:selectedTimezone, year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"});
+      for (let i=0; i<4; i++) {
+        const parts = Object.fromEntries(fmt.formatToParts(new Date(guess)).map(p => [p.type, p.value]));
+        const shown = Date.UTC(Number(parts.year), Number(parts.month)-1, Number(parts.day), Number(parts.hour), Number(parts.minute), Number(parts.second));
+        guess += desired - shown;
+      }
+      return guess;
+    }
+    let target = getTargetTime();
+    timezoneSelect.addEventListener("change", () => {
+      selectedTimezone = timezoneSelect.value;
+      localStorage.setItem("new-year-timezone", selectedTimezone);
+      target = getTargetTime();
+      updateCountdown();
+    });
     const ids = ['days', 'hours', 'minutes', 'seconds'];
     const message = document.getElementById('message');
     const languageSelect = document.getElementById('languageSelect');
@@ -134,6 +179,8 @@
       document.getElementById('snowBtn').textContent = snowEnabled ? t.snowOff : t.snowOn;
       document.getElementById('footer').textContent = t.footer;
       languageSelect.value = currentLanguage;
+      timezoneSelect.setAttribute("aria-label", t.timezone);
+      timezoneSelect.options[0].textContent = t.autoZone;
       message.textContent = Date.now() >= target ? t.done : t.message;
     }
     languageSelect.addEventListener('change', () => {
